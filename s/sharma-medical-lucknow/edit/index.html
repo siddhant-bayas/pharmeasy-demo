@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charSet="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link rel="stylesheet" href="/pharmeasy/_next/static/chunks/app_0kv80lkz4aq3q._.css" data-precedence="next_static/chunks/app_0kv80lkz4aq3q._.css"/>
+  <title>Edit demo store — Pharmeasy</title>
+  <meta name="description" content="Customize the Pharmeasy demo shop with a client's name, details, and images."/>
+  <style>
+    .demo-edit{max-width:980px;margin:0 auto;padding:28px 20px 64px;color:#1f2a24}
+    .demo-edit .s-brand{margin-bottom:18px;display:inline-flex}
+    .demo-edit h1{font:600 40px/1.1 Georgia,serif;margin:10px 0 10px}
+    .demo-edit p{color:#55635b;line-height:1.6}
+    .demo-edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin-top:24px}
+    .demo-edit label{display:block;font:600 13px/1.3 Arial,sans-serif;color:#2f3a35;margin-bottom:6px}
+    .demo-edit input,.demo-edit select{width:100%;padding:12px 13px;border:1px solid #cfd8d2;border-radius:10px;font:15px/1.3 Arial,sans-serif;background:#fff;color:#1f2a24;box-sizing:border-box}
+    .demo-edit .full{grid-column:1/-1}
+    .demo-edit .hint{font-size:12px;color:#6a7770;margin-top:6px}
+    .demo-edit-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;align-items:center}
+    .demo-edit-actions .s-pill{cursor:pointer}
+    .demo-edit-preview{margin-top:28px;padding:16px 18px;border:1px solid #d8e1db;border-radius:14px;background:#f7faf8}
+    .demo-edit-preview code{display:block;word-break:break-all;white-space:pre-wrap;font-size:12px;color:#41504a;margin-top:8px}
+    @media (max-width:720px){.demo-edit-grid{grid-template-columns:1fr}.demo-edit h1{font-size:32px}}
+  </style>
+</head>
+<body>
+  <div class="site s-root theme-Sage">
+    <main class="demo-edit">
+      <a href="/pharmeasy/s/sharma-medical-lucknow/" aria-label="Pharmeasy"><span class="s-brand"><img class="s-mark" src="/pharmeasy/icon.svg" width="32" height="32" alt=""/>Pharmeasy</span></a>
+      <p class="s-eyebrow" style="display:flex;align-items:center;gap:8px;color:#4f6258;font:600 12px Arial;text-transform:uppercase;letter-spacing:.04em;">Demo customization</p>
+      <h1>Edit demo store</h1>
+      <p>Fill in a client’s details to preview how their pharmacy website will look. The generated link opens the static demo with those details and images applied. Image fields accept a public URL or a file path inside <code>docs/</code> (for example <code>/pharmeasy/images/client-storefront.jpg</code>).</p>
+
+      <form id="demo-edit-form" class="demo-edit-grid">
+        <div><label for="name">Shop name</label><input id="name" name="name" placeholder="Gupta Medical Store"/></div>
+        <div><label for="slug">Domain label (optional)</label><input id="slug" name="slug" placeholder="gupta-medical-lucknow"/><div class="hint">Shown as <em>label</em>.pharmeasy.com in the demo.</div></div>
+        <div><label for="locality">Locality / area</label><input id="locality" name="locality" placeholder="Hazratganj"/></div>
+        <div><label for="district">City / district</label><input id="district" name="district" placeholder="Lucknow"/></div>
+        <div class="full"><label for="address">Registered address</label><input id="address" name="address" placeholder="12, MG Marg, Hazratganj, Lucknow, Uttar Pradesh 226001"/></div>
+        <div><label for="phone">Phone</label><input id="phone" name="phone" placeholder="+91 98765 43210"/></div>
+        <div><label for="whatsapp">WhatsApp number</label><input id="whatsapp" name="whatsapp" placeholder="919876543210"/></div>
+        <div><label for="licence">Drug licence</label><input id="licence" name="licence" placeholder="UP-LKO-20-99999"/></div>
+        <div><label for="holder">Licence holder</label><input id="holder" name="holder" placeholder="Ramesh Gupta"/></div>
+        <div><label for="pharmacist">Pharmacist name</label><input id="pharmacist" name="pharmacist" placeholder="Neha Gupta"/></div>
+        <div><label for="registration">Pharmacist registration</label><input id="registration" name="registration" placeholder="UPPC-123456"/></div>
+        <div><label for="logo">Logo image URL</label><input id="logo" name="logo" placeholder="https://... or /pharmeasy/images/logo.png"/></div>
+        <div><label for="cover">Storefront/cover image URL</label><input id="cover" name="cover" placeholder="https://... or /pharmeasy/images/storefront.jpg"/></div>
+        <div><label for="photo">Pharmacist photo URL</label><input id="photo" name="photo" placeholder="https://... or /pharmeasy/images/pharmacist.jpg"/></div>
+        <div><label for="licenceImage">Licence image URL</label><input id="licenceImage" name="licenceImage" placeholder="https://... or /pharmeasy/images/licence.jpg"/></div>
+        <div><label for="map">Google Maps link (optional)</label><input id="map" name="map" placeholder="https://www.google.com/maps/search/?api=1&query=..."/></div>
+        <div><label for="theme">Theme</label>
+          <select id="theme" name="theme">
+            <option value="">Default (Sage)</option>
+            <option>Sage</option><option>Paper</option><option>Ink</option><option>Coast</option>
+          </select>
+        </div>
+        <div><label for="accent">Accent color (optional)</label><input id="accent" name="accent" placeholder="#2f6b4f"/></div>
+        <div><label for="hideNote">Demo note</label>
+          <select id="hideNote" name="hideNote">
+            <option value="">Show “Static preview” note</option>
+            <option value="1">Hide note</option>
+          </select>
+        </div>
+
+        <div class="full demo-edit-actions">
+          <button type="submit" class="s-pill s-pill-primary">Open preview</button>
+          <button type="button" id="copy-link" class="s-pill s-pill-outline">Copy preview link</button>
+          <a id="back-link" class="s-pill s-pill-outline" href="/pharmeasy/s/sharma-medical-lucknow/">Back to demo</a>
+        </div>
+      </form>
+
+      <div class="demo-edit-preview">
+        <strong>Preview link</strong>
+        <p class="hint" style="margin:6px 0 0">Share this link with a client (works on GitHub Pages when image URLs are public/hosted).</p>
+        <code id="preview-url"></code>
+      </div>
+    </main>
+  </div>
+  <script>
+    (() => {
+      const form = document.getElementById('demo-edit-form');
+      const out = document.getElementById('preview-url');
+      const base = new URL('/pharmeasy/s/sharma-medical-lucknow/', location.origin);
+      const params = new URLSearchParams(location.search);
+      for (const [key, value] of params.entries()) {
+        const el = form.elements.namedItem(key);
+        if (el && 'value' in el && value) el.value = value;
+      }
+      function buildUrl() {
+        const url = new URL(base);
+        const data = new FormData(form);
+        for (const [key, value] of data.entries()) {
+          const v = String(value).trim();
+          if (v) url.searchParams.set(key, v);
+        }
+        return url;
+      }
+      function render() { out.textContent = buildUrl().toString(); }
+      form.addEventListener('input', render);
+      form.addEventListener('submit', (e) => { e.preventDefault(); location.href = buildUrl().toString(); });
+      document.getElementById('copy-link').addEventListener('click', async () => {
+        const url = buildUrl().toString();
+        render();
+        try { await navigator.clipboard.writeText(url); this.textContent = 'Copied'; setTimeout(() => this.textContent = 'Copy preview link', 1200); }
+        catch { prompt('Copy this link:', url); }
+      });
+      // Keep "Back to demo" carrying current params.
+      const back = document.getElementById('back-link');
+      function syncBack() { back.href = buildUrl().toString(); }
+      form.addEventListener('input', syncBack);
+      render(); syncBack();
+    })();
+  </script>
+</body>
+</html>
