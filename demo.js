@@ -177,7 +177,7 @@
     if ([...keep.keys()].length) {
       document.querySelectorAll('a[href]').forEach(a => {
         const href = a.getAttribute('href') || '';
-        if (!href.startsWith('/pharmeasy/s/')) return;
+        if (!href.startsWith('/pharmeasy-demo/s/')) return;
         const url = new URL(href, location.origin);
         for (const [k, v] of keep.entries()) if (!url.searchParams.has(k)) url.searchParams.set(k, v);
         a.setAttribute('href', url.pathname + url.search + url.hash);
@@ -193,7 +193,7 @@
   document.querySelectorAll('.s-cover, .s-file, .s-pharmacist-photo').forEach(element => element.addEventListener('click', event => {
     event.preventDefault();
     const pdf = element.classList.contains('s-file-pdf');
-    const image = pdf ? (cfg.licenceImage || '/pharmeasy/documents/sharma-drug-licence.png') : element.querySelector('img')?.src;
+    const image = pdf ? (cfg.licenceImage || '/pharmeasy-demo/documents/sharma-drug-licence.png') : element.querySelector('img')?.src;
     if (!image) return;
     let zoom = 1;
     const viewer = document.createElement('div');

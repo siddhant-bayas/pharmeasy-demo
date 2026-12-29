@@ -90,7 +90,9 @@
     (() => {
       const form = document.getElementById('demo-edit-form');
       const out = document.getElementById('preview-url');
-      const base = new URL('../', location.href);
+      // Build preview URL relative to current page (always treat as directory)
+      const href = location.href.endsWith('/') ? location.href : location.href + '/';
+      const base = new URL('../', href);
       const params = new URLSearchParams(location.search);
       for (const [key, value] of params.entries()) {
         const el = form.elements.namedItem(key);
